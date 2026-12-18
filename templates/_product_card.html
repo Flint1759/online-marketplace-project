@@ -1,0 +1,29 @@
+{% macro card(product) %}
+<article class="product-card">
+  <div class="product-photo bg-{{ product.accent }}">
+    <a href="{{ url_for('market.product_detail', product_id=product.id) }}" aria-label="View {{ product.name }}">
+<img src="{{ product_photo(product) }}" alt="{{ product.name }} — product package photo" loading="lazy">
+</a>
+    {% if product.policy!="standard" %}<span class="product-tag">{{labels[product.policy]}}</span>{% elif product.label %}<span class="product-tag">{{ product.label }}</span>{% endif %}
+    {% if not g.seller %}<form method="post" action="{{ url_for('market.toggle_favorite') }}" class="save-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="product_id" value="{{ product.id }}">
+<input type="hidden" name="next" value="{{ request.full_path }}">
+      <button class="save-button" type="submit" aria-label="Toggle saved treat" title="Save or unsave">{{ '♥' if product.saved else '♡' }}</button>
+    </form>{% endif %}
+  </div>
+  <div class="product-card-bottom">
+<div class="product-brand">{{ product.brand }} · {{ product.size }}</div>
+<a class="product-name" href="{{ url_for('market.product_detail', product_id=product.id) }}">{{ product.name }}</a>
+<div class="byline"><a href="/catalog?shop={{product.seller}}">{{product.shop}}</a> {{' · ★ %s (%s)'|format(product.stars,product.n) if product.n else ''}}</div><div class="product-card-actions">
+<span class="price">{{ product.unit|money }}</span>
+{% if g.seller %}{% if product.seller==g.uid %}<a href="/edit/{{product.id}}">Edit →</a>{% endif %}{% elif not product.stock %}Sold out{% else %}<form method="post" action="{{ url_for('market.add_to_cart') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="product_id" value="{{ product.id }}">
+<button class="card-cart" type="submit">Add <span>→</span>
+</button>
+</form>{% endif %}
+</div>
+</div>
+</article>
+{% endmacro %}

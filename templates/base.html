@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9dbe5">
+  <meta name="description" content="SweetLoom: a pastel online shop for Japanese and Korean candy, chocolate, cookies and adorable sweet treats.">
+  <title>{% block title %}SweetLoom — A Little Sweetness Every Day
+{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="/static/css/market.css"></head>
+<body>
+  <div class="announcement">Little treats, big smiles <span aria-hidden="true">✿</span> &nbsp; Japanese-inspired sweets, packed with charm</div>
+  <header class="site-header">
+    <div class="nav-wrap wrap">
+      <a class="brand" href="{{ url_for('market.home') }}" aria-label="SweetLoom home">
+<span class="brand-icon">✳</span>
+<span>sweet<span class="brand-outline">loom</span>
+<small>the happy candy shop</small>
+</span>
+</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="{{ 'active' if request.endpoint == 'market.home' else '' }}" href="{{ url_for('market.home') }}">Home</a>
+        <a class="{{ 'active' if request.endpoint in ['market.catalog','market.product_detail'] else '' }}" href="{{ url_for('market.catalog') }}">Shop all</a>
+        
+        
+        <a class="{{ 'active' if request.endpoint == 'market.about' else '' }}" href="{{ url_for('market.about') }}">Our story</a>
+        <a href="/catalog?deals=1">Sweet deals</a>
+        {% if g.user %}<a href="{{'/studio' if g.seller else '/orders'}}">{{'Seller studio' if g.seller else 'My orders'}}</a>
+        <form action="/logout" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button class="logout">Log out</button></form>
+        {% else %}<a href="/login">Sign in</a>{% endif %}
+      </nav>
+      <div class="nav-actions">{% if g.seller %}<a href="/edit/0" class="bag-pill">+ New treat</a>{% else %}
+        <a href="{{ url_for('market.favorites') }}" class="nav-icon" title="Saved treats" aria-label="Saved treats">
+<span class="icon-heart">♡</span>
+<span class="nav-number">{{ favorite_count }}</span>
+</a>
+        <a href="{{ url_for('market.cart') }}" class="bag-pill" aria-label="Shopping bag">Bag <span class="bag-count">{{ cart_count }}</span>
+<span aria-hidden="true">→</span>
+</a>
+      {% endif %}</div>
+    </div>
+  </header>
+  <main>{% for m in get_flashed_messages() %}<div class="wrap toast" role="status">{{m}}</div>{% endfor %}{% block content %}
+{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+</div>
+    <div class="footer-content wrap">
+      <div>
+<a href="{{ url_for('market.home') }}" class="footer-wordmark">sweetloom<span>✳</span>
+</a>
+<p>Your daily dose of happy, wrapped in pink.</p>
+<div class="footer-pills">
+<span>✿ Cute treats</span>
+<span>♥ Sweet moments</span>
+<span>☆ Good vibes</span>
+</div>
+</div>
+      <div>
+<h4>Explore</h4>
+<a href="{{ url_for('market.catalog') }}">Shop all treats</a>
+
+
+<a href="/catalog?deals=1">Sweet deals</a><a href="/register">Join SweetLoom</a>
+</div>
+      <div>
+<h4>SweetLoom</h4>
+<a href="{{ url_for('market.about') }}">Our story</a>
+<a href="{{ url_for('market.cart') }}">Shopping bag</a>
+<a href="{{ url_for('market.checkout') }}">Checkout</a>
+<span>Made with a little love ✿</span>
+</div>
+      <div class="footer-note">
+<span>PASTEL TREATS • SWEETLOOM</span>
+<p>A dreamy candy corner filled with playful flavors, cute packaging and gift-worthy sweets.</p>
+</div>
+    </div>
+    <div class="footer-bottom wrap">
+<span>© SweetLoom 2026. All rights reserved.</span>
+<span>Stay sweet, stay curious. ♡</span>
+</div>
+  </footer>
+</body>
+</html>

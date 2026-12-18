@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_product_card.html' import card with context %}
+{% block title %}My Favorites | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="page-intro wrap">
+<div class="breadcrumbs">
+<a href="{{ url_for('market.home') }}">Home</a> / Favorites</div>
+<span class="kicker">LOVE AT FIRST BITE</span>
+<h1>Your sweet <em>wishlist.</em> ♡</h1>
+<p>Save your favorite treats for another happy day.</p>
+</section>
+<section class="wrap section favorites-content">{% if products %}<div class="product-grid">{% for product in products %}{{ card(product) }}{% endfor %}</div>{% else %}<div class="empty-state">
+<div>♡</div>
+<h2>No favorites yet</h2>
+<p>Tap the little heart on any treat to save it here.</p>
+<a class="button button-green" href="{{ url_for('market.catalog') }}">Find a favorite →</a>
+</div>{% endif %}</section>
+
+{% endblock %}

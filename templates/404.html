@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="wrap empty-state not-found">
+<div>🍓</div>
+<h1>Oops, a sweet little <em>detour!</em>
+</h1>
+<p>We couldn't find this page. Let's take you back to the treats.</p>
+<a class="button button-green" href="{{ url_for('market.home') }}">Back to home →</a>
+</section>
+
+{% endblock %}

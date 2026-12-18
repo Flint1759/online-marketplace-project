@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Our Story | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="about-hero wrap">
+<div>
+<span class="kicker">HELLO, SWEET FRIEND</span>
+<h1>A little joy<br>in <em>every wrapper.</em>
+</h1>
+<p>SweetLoom is a pastel candy boutique inspired by the colorful snack aisles of Japan and Korea. We love playful packaging, fruity flavors, and the kind of sweet treats that instantly make the day feel lighter.</p>
+<p>Our shelves are filled with strawberry chocolates, creamy wafers, crunchy biscuit sticks, fluffy cakes and other charming finds picked for their taste, style and gift-worthy look.</p>
+<a href="{{ url_for('market.catalog') }}" class="button button-green">Explore our treats →</a>
+</div>
+<img src="{{ url_for('static', filename='images/products/about.jpg') }}" alt="SweetLoom candy collection">
+</section>
+<section class="wrap section about-facts">
+<article>
+<div>✳</div>
+<h3>Curated with care</h3>
+<p>We choose sweet treats that feel special: cute packaging, fun flavors and snacks that are lovely to share or gift.</p>
+</article>
+<article>
+<div>♡</div>
+<h3>Seasonal favorites</h3>
+<p>From sakura-inspired chocolates to berry sweets, we love limited editions and pretty seasonal collections.</p>
+</article>
+<article>
+<div>✿</div>
+<h3>Happy little moments</h3>
+<p>SweetLoom is all about turning an ordinary day into a small celebration with a treat that feels joyful from the very first look.</p>
+</article>
+</section>
+
+{% endblock %}

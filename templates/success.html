@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="wrap success-wrap">
+<div class="success-card">
+<div class="success-confetti">✳ ♡ ✦</div>
+<span class="success-icon">✓</span>
+<span class="kicker">YOUR ORDER IS IN!</span>
+<h1 role="status">Payment <em>successful!</em>
+</h1>
+<p>Thank you, {{order.customer}}! Your treats are reserved.</p>
+<div class="success-order">
+<span>ORDER REFERENCE</span>
+<strong>#{{ order.id }}</strong>
+<span>TOTAL</span>
+<strong>{{ order.total|money }}</strong>
+<span>PAYMENT METHOD</span>
+<strong>{{ names[order.method] }}</strong>
+</div>
+<div class="notification-box"><h3>SweetLoom · {{order.receipt}}</h3>
+{% for l in order.lines %}<p>{{l.title}} × {{l.qty}} · {{l.amount|money}}</p>{% endfor %}</div>
+<p>Simulated purchase · No charge</p>
+<a href="/orders" class="button button-green">My orders</a> <button class="button button-white" onclick="window.print()">Print / Save PDF</button></div>
+<p class="success-footer">Your order summary includes your chosen payment method and confirmation messages.</p>
+</section>
+
+{% endblock %}

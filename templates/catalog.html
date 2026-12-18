@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from '_product_card.html' import card with context %}
+{% block title %}Shop Sweet Treats | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="page-intro wrap">
+<div class="breadcrumbs">
+<a href="{{ url_for('market.home') }}">Home</a> / Shop all treats</div>
+<span class="kicker">THE SWEET STUFF</span>
+<h1>Welcome to <em>candy heaven.</em> <span>✳</span>
+</h1>
+<p>Real packages. Big flavors. A little happy surprise in every bite.</p>
+</section>
+<section class="wrap catalog-layout">
+<aside class="filter-panel">
+<h3>Find your treat ✳</h3>
+<p>Browse your favorite sweet things.</p>
+<form method="get" action="{{ url_for('market.catalog') }}">
+<label class="field-label" for="product-search">Search sweets</label>
+<input id="product-search" type="search" name="q" placeholder="Try strawberry or Pocky..." value="{{ query }}">
+<label class="field-label" for="shop">Seller</label><select id="shop" name="shop"><option value="">All shops</option>{% for seller in shops %}<option value="{{seller.id}}" {{'selected' if shop==seller.id}}>{{seller.name}}</option>{% endfor %}</select>
+<label class="deals"><input type="checkbox" name="deals" value="1" {{'checked' if deals}}> Sweet deals only</label>
+<label class="field-label" for="sort-select">Sort by</label>
+<select id="sort-select" name="sort">
+<option value="featured" {{ 'selected' if selected_sort == 'featured' else '' }}>Featured</option>
+<option value="price-low" {{ 'selected' if selected_sort == 'price-low' else '' }}>Price: low to high</option>
+<option value="price-high" {{ 'selected' if selected_sort == 'price-high' else '' }}>Price: high to low</option>
+<option value="rating" {{'selected' if selected_sort=='rating'}}>Highest rated</option><option value="name" {{ 'selected' if selected_sort == 'name' else '' }}>Name: A to Z</option>
+</select>
+<button class="button button-green full" type="submit">Apply filters →</button>
+</form>
+<a href="{{ url_for('market.catalog') }}" class="reset-link">Clear all filters</a>
+<div class="filter-quote">"Everything is better with a little something sweet." ♡</div>
+</aside>
+<div class="catalog-main">
+<div class="catalog-toolbar">
+<strong>{{ products|length }} sweet finds</strong>
+<span>Carefully picked just for you ✿</span>
+</div>{% if products %}<div class="product-grid">{% for product in products %}{{ card(product) }}{% endfor %}</div>{% else %}<div class="empty-state">
+<div>🍭</div>
+<h2>No sweet treats found</h2>
+<p>Try a different search or browse everything in the shop.</p>
+<a class="button button-green" href="{{ url_for('market.catalog') }}">See all treats →</a>
+</div>{% endif %}</div>
+</section>
+
+{% endblock %}

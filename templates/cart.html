@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Bag | SweetLoom
+{% endblock %}
+{% block content %}
+<section class="page-intro wrap">
+<div class="breadcrumbs">
+<a href="{{ url_for('market.home') }}">Home</a> / Shopping bag</div>
+<span class="kicker">JUST FOR YOU</span>
+<h1>Your happy little <em>bag.</em> ♡</h1>
+<p>Good things come in sweet packages.</p>
+</section>
+<section class="wrap cart-layout">{% if lines %}<div class="cart-items">{% for line in lines %}<article class="cart-row">
+<a href="{{ url_for('market.product_detail', product_id=line.product.id) }}" class="cart-img bg-{{ line.product.accent }}">
+<img src="{{ product_photo(line.product) }}" alt="{{ line.name }} package">
+</a>
+<div class="cart-row-info">
+<div class="product-brand">{{ line.product.brand }} · {{ line.product.size }}</div>
+<a href="{{ url_for('market.product_detail', product_id=line.product.id) }}" class="cart-name">{{ line.name }}</a>
+<span class="cart-price">{{ line.price|money }} each · {{labels[line.product.policy]}}</span>
+<div class="cart-row-buttons">
+<form method="post" action="{{ url_for('market.update_cart') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="product_id" value="{{ line.product.id }}">
+<label for="quantity-{{ loop.index }}">Qty</label>
+<input type="number" id="quantity-{{ loop.index }}" min="0" max="99" name="quantity" value="{{ line.quantity }}" required>
+<button type="submit">Update</button>
+</form>
+<form method="post" action="{{ url_for('market.remove_from_cart') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="product_id" value="{{ line.product.id }}">
+<button class="remove-item" type="submit">Remove</button>
+</form>
+</div>
+</div>
+<strong class="cart-subtotal">{{ line.subtotal|money }}</strong>
+</article>{% endfor %}<a class="link-arrow" href="{{ url_for('market.catalog') }}">← Continue shopping</a>
+</div>
+<aside class="summary-card">
+<span class="kicker">YOUR ORDER</span>
+<h2>Order summary</h2>
+<div class="summary-line">
+<span>Items ({{ cart_count }})</span>
+<span>{{ total|money }}</span>
+</div>
+<div class="summary-line">
+<span>Delivery in Almaty</span>
+<span class="mint-text">Free</span>
+</div>
+<div class="summary-line summary-total">
+<span>Total</span>
+<strong>{{ total|money }}</strong>
+</div>
+<a class="button button-green full" href="{{ url_for('market.checkout') }}">Let's check out →</a>
+<p class="summary-note">♡ Simulated checkout only. No actual charge.</p>
+</aside>{% else %}<div class="empty-state wide-empty">
+<div>🛍️</div>
+<h2>Your bag is feeling lonely</h2>
+<p>Let's fill it with a few little pieces of happiness.</p>
+<a href="{{ url_for('market.catalog') }}" class="button button-green">Shop sweet treats →</a>
+</div>{% endif %}</section>
+
+{% endblock %}

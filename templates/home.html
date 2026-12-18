@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% from '_product_card.html' import card with context %}
+{% block title %}SweetLoom — The Happy Candy Shop
+{% endblock %}
+{% block content %}
+<section class="home-hero wrap">
+  <div class="hero-copy">
+<span class="eyebrow">✳ WELCOME TO THE SWEET SIDE ✳</span>
+<h1>Life is sweeter<br>with <em>little treats.</em>
+</h1>
+<p>Discover the cutest Japanese-inspired candy, crunchy cookies, dreamy chocolates and all the snacks you never knew you needed.</p>
+<div class="hero-buttons">
+<a class="button button-green" href="{{ url_for('market.catalog') }}">Explore all sweets <span>→</span>
+</a>
+<a class="link-arrow" href="#for-you">See your picks <span>↓</span>
+</a>
+</div>
+<div class="hero-details">
+<span>♡ Curated with love</span>
+<span>✿ Sweet discoveries</span>
+<span>☆ Feel-good treats</span>
+</div>
+<span class="hero-spark one">✳</span>
+<span class="hero-spark two">✦</span>
+</div>
+  <div class="hero-visual">
+<div class="photo-mat">
+<img src="{{ url_for('static', filename='images/japanese-sweets-collection.webp') }}" alt="A real collection of colorful Japanese candy and chocolate packages">
+</div>
+<span class="hero-sticker">CUTE<br>SNACK<br>CLUB! ♡</span>
+<span class="hero-caption">Japan-inspired treats, made for sharing ✿</span>
+</div>
+</section>
+<div class="ticker" aria-label="Store highlights">
+<div class="ticker-content">
+<span>♥ SWEET LITTLE FINDS</span>
+<span>✳ YOUR NEW FAVORITE SNACKS</span>
+<span>♡ ALWAYS A GOOD IDEA</span>
+<span>✿ CHOCOLATE · COOKIES · CANDY</span>
+</div>
+</div>
+{% if picks %}<section class="section wrap" id="for-you">
+<div class="section-heading"><div><span class="kicker">{{'BASED ON YOUR TASTE' if personal else 'START WITH OUR FAVORITES'}}</span>
+<h2>{{'Picked' if personal else 'Sweet finds'}} <em>for you</em> ✳</h2></div>
+<p>{{'Inspired by the flavors and brands you view, save and buy.' if personal else 'Save a favorite to personalize your next visit.'}}</p></div>
+<div class="product-grid">{% for product in picks %}{{card(product)}}{% endfor %}</div></section>{% endif %}
+{% if featured %}<section id="bestsellers" class="section wrap featured-section">
+<div class="section-heading">
+<div>
+<span class="kicker">YOUR NEXT OBSESSION</span>
+<h2>More <em>sweet treats</em> <span class="star-mini">✳</span>
+</h2>
+</div>
+<a href="{{ url_for('market.catalog') }}" class="view-all">Shop all treats <span>→</span>
+</a>
+</div>
+<div class="product-grid">{% for product in featured %}{{ card(product) }}{% endfor %}</div>
+</section>
+{% endif %}<section class="promo wrap last-section">
+<div class="promo-pattern">✧ ✿ ♡ ☆</div>
+<div class="promo-copy">
+<span class="kicker">YOUR HAPPY PLACE</span>
+<h2>Happiness comes<br>in <em>sweet packages.</em>
+</h2>
+<p>From strawberry wafers to cloud-soft cakes, pick your favorites and let the good snacking begin.</p>
+<a href="{{ url_for('market.catalog') }}" class="button button-white">Find your happy treat <span>→</span>
+</a>
+</div>
+<div class="promo-images">
+<img src="{{ product_photo(promo_kitkat) }}" alt="Strawberry KitKat snack" loading="lazy">
+<img src="{{ product_photo(promo_galbo) }}" alt="Meiji Galbo strawberry snack" loading="lazy">
+</div>
+</section>
+{% endblock %}

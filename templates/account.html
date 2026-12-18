@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from '_product_card.html' import card with context %}
+{% block title %}My SweetLoom{% endblock %}
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{csrf_token}}">{% endmacro %}
+{% block content %}
+<section class="wrap account">
+{% if view=='auth' %}
+<form class="fields sheet" method="post">{{token()}}
+<span class="kicker">SWEETLOOM CLUB</span>
+<h1>{{'Join' if register else 'Welcome'}} <em>{{'the club!' if register else 'back!'}}</em></h1>
+{% if register %}
+<label>Name or shop name<input name="name" maxlength="48" required></label>
+<label>Account type<select name="role"><option value="buyer">Buyer</option><option value="seller">Seller</option></select></label>
+{% endif %}
+<label>Email<input name="email" type="email" required></label>
+<label>Password<input type="password" minlength="8" required name="password" placeholder="At least 8 characters"></label>
+<button class="button button-green full">{{'Create account' if register else 'Sign in'}}</button>
+<a class="link-arrow" href="{{'/login' if register else '/register'}}">{{'Already a member? Sign in' if register else 'New here? Create an account'}} →</a></form>
+{% elif view=='orders' %}
+<span class="kicker">HELLO, {{g.user.name|upper}}</span>
+<h1>My <em>orders</em></h1>
+{% if notes %}<details><summary>Payment notifications</summary>{% for n in notes %}<p>{{n.body}}</p>{% endfor %}</details>{% endif %}
+{% for order in orders %}
+<article class="sheet"><div class="spread"><h2>#{{order.id}} · {{order.total|money}}</h2><a class="link-arrow" href="/receipt/{{order.id}}">View receipt →</a></div>
+<p>{{order.created}} UTC · {{names[order.method]}} · {{order.address}}</p>
+{% for l in order.lines %}<div class="spread review">
+<a href="/product/{{l.pid}}#reviews">{{l.title}} × {{l.qty}} · Review →</a>
+<b>{{l.amount|money}} · {{l.status}}</b></div>{% endfor %}</article>
+{% else %}<p>No orders yet.</p><a href="/catalog" class="button button-green">Explore all sweets →</a>{% endfor %}
+{% elif view=='studio' %}
+<span class="kicker">SELLER STUDIO</span><h1>{{g.user.name}}</h1>
+<div class="spread"><h2>Orders to fulfil</h2><a class="link-arrow" href="/catalog?shop={{g.uid}}">View my storefront →</a></div>
+{% for n in notes %}<p>{{n.body}}</p>{% endfor %}
+{% for l in lines %}<form class="spread review" method="post" action="/ship/{{l.oid}}/{{l.pid}}">{{token()}}<b>#{{l.oid}} · {{l.title}} × {{l.qty}}</b> {{l.amount|money}} · {{l.address}}
+{% if l.status=='Paid' %}<button class="button button-green">Mark shipped</button>{% else %}Shipped{% endif %}</form>{% else %}<p>No orders yet.</p>{% endfor %}
+<h2>My <em>treats</em></h2>
+<div class="product-grid">{% for p in rows %}<div>{{card(p)}}<p>{{p.stock}} in stock</p></div>{% endfor %}</div>
+{% elif view=='edit' %}
+<form method="post" class="sheet fields" enctype="multipart/form-data">{{token()}}
+<a href="/studio" class="link-arrow">← Seller studio</a>
+<h1>{{'Edit' if p else 'New'}} <em>treat</em></h1>
+{% for key,title in [('name','Product name'),('brand','Brand'),('flavor','Flavor'),('size','Pack size')] %}
+<label>{{title}}<input required name="{{key}}" maxlength="70" value="{{p[key] if p else ''}}"></label>{% endfor %}
+<label>Description<textarea required name="description" maxlength="1200">{{p.description}}</textarea></label>
+<div class="payment-field-row"><label>Price (₸)<input type="number" name="price" required min="1" max="10000000" value="{{p.price}}"></label>
+<label>Available units<input type="number" name="stock" min="0" max="10000" required value="{{p.stock}}"></label></div>
+<label>Pricing<select name="policy">{% for k,v in labels.items() %}<option value="{{k}}" {{'selected' if p.policy==k}}>{{v}}</option>{% endfor %}</select></label>
+{% if p %}<img width="110" src="{{product_photo(p)}}" alt="{{p.name}}">{% endif %}
+<label>Photo · JPG, PNG or WebP under 5 MB<input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp" {{'required' if not p}}></label>
+<button class="button button-green full">Save product</button></form>
+{% endif %}
+</section>
+{% endblock %}
