@@ -1,0 +1,50 @@
+[hidden]{display:none!important}
+.logout{padding:0;font:inherit;color:inherit;background:none;border:none}
+.logout:hover,.byline a:hover{color:var(--green)}
+.toast,.review{padding:16px 22px;background:var(--mint);border-radius:16px;margin-block:12px}
+.toast{text-align:center}
+.byline{color:var(--green);font-size:12px;margin:6px 0;font-weight:700}
+.deals{display:flex;align-items:center;gap:7px;margin-top:16px;font-weight:bold;font-size:13px}
+.filter-panel .deals input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.reviews,.account{margin-block:60px 100px;overflow-wrap:anywhere}
+.reviews,#for-you{scroll-margin-top:145px}
+.account h1{font-size:clamp(38px,5vw,60px);margin:16px 0 30px}
+.account h2,.reviews h2{font-size:clamp(27px,3vw,38px);margin:22px 0}
+.review{background:var(--pale)}
+.review p{margin:6px 0}
+.sheet{background:linear-gradient(135deg,#fff5f8,#fffaf5);padding:clamp(20px,4vw,44px);border-radius:28px;margin:18px auto;border:1px solid var(--pink)}
+.fields{max-width:580px}
+.sheet .link-arrow{margin-top:15px}
+.spread,.card-preview>div,.total,.payment-qr{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fields label,.payment-form label,.checkout-section>label{display:block;font-weight:700;font-size:13px;margin:14px 0 5px}
+.fields input,.fields select,.fields textarea,.payment-form input,.payment-form select,.checkout-section>input:not([type=hidden]){display:block;font:inherit;font-weight:400;font-size:15px;width:100%;min-width:0;background:white;border:1px solid #e9d6dd;color:var(--ink);border-radius:13px;padding:13px;margin:6px 0 15px}
+textarea{min-height:100px}
+.payment-details{margin-top:20px}
+.payment-option{background:white}
+.payment-option:has(input:checked){background:#fff2f7;border-color:#ed93b3;box-shadow:0 0 0 1px #ed93b3}
+.payment-brands{display:flex;gap:10px;align-items:center;margin-left:auto}
+.visa{font-style:italic;color:#243080}
+.mastercard{width:27px;height:18px;background:radial-gradient(circle at 33% 50%,#eb002bbb 39%,transparent 42%),radial-gradient(circle at 67% 50%,orange 39%,transparent 42%)}
+.kaspi-brand{color:#d93426;font-weight:800}
+.security-notice,.payment-review{background:#eff9f3;border-radius:16px;padding:17px;margin:18px 0;font-size:13px;color:var(--green-dark)}
+.security-notice strong{display:block;letter-spacing:1px;margin-bottom:4px;font-size:11px}
+.card-preview{padding:clamp(18px,3vw,30px);max-width:410px;margin:24px auto;border-radius:22px;background:radial-gradient(circle at 100% 10%,#ffffff52 0 25%,transparent 25.5%),radial-gradient(circle at 100% 10%,#ffffff40 0 45%,transparent 45.5%),linear-gradient(115deg,#ffdbe7,#f499bf);color:#49263b;box-shadow:0 14px 24px #b84c741c}
+.card-preview>div{font-weight:bold;letter-spacing:.08em;font-size:12px;flex-wrap:nowrap}
+#card-preview-holder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card-preview-number{display:block;margin:26px 0;font-size:clamp(16px,2vw,23px);letter-spacing:2px}
+.card-chip{height:28px;width:38px;background:linear-gradient(45deg,#e2b158,#fff0ad,#dca455);border-radius:7px}
+.payment-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.payment-field-row label,.checkout-form,.summary-card,.cart-items,.catalog-main,.product-card,.product-grid>*{min-width:0;overflow-wrap:anywhere}
+.payment-hint{font-size:12px;color:#655d61}
+.payment-qr{justify-content:center;border-radius:18px;padding:18px;background:#fff0f5}
+.payment-qr img{width:135px;background:white;border-radius:14px}
+.payment-qr b{display:block;font-size:22px}
+.total{font-size:21px;margin:22px 0}
+.payment-error{color:#af2545}
+.payment-review .button{margin:4px}
+.payment-review{overflow-wrap:anywhere}
+#confirm-payment{scroll-margin-block:170px}
+.summary-card{position:sticky;top:110px}
+@media(max-width:1000px){.main-nav{gap:14px}.summary-card{position:static}}
+@media(max-width:650px){.main-nav{justify-content:flex-start;gap:16px}.main-nav form{flex-shrink:0}.payment-brands{display:none}.checkout-form{padding:16px}.payment-option{gap:9px}.brand{font-size:24px}.nav-wrap{gap:10px}.card-preview{padding:16px}.checkout-layout{display:flex;flex-direction:column-reverse;align-items:stretch}.checkout-section{margin-bottom:12px}.payment-icon{width:35px;height:35px}.payment-option input{flex-shrink:0}}
+@media print{.site-header,.site-footer,.announcement,.success-wrap .button,.success-footer{display:none}.success-wrap{margin:0;padding:0}}
